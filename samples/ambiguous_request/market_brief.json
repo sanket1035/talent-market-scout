@@ -1,0 +1,153 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "scope": "Role: Software Engineer | Location: Austin, Texas | Work mode: any | Window: 30d | Providers: arbeitnow",
+  "generated_at": "2026-12-13T09:18:16.995353Z",
+  "summary": "Public job-board retrieval for 'Software Engineer' in 'Austin, Texas' returned 409 raw posting(s) but 0 location-relevant matches. The active provider (arbeitnow) has limited coverage in this geography, so local market volume and pay cannot be verified without a region-specific board.",
+  "market_snapshot": {
+    "raw_postings_count": 409,
+    "duplicate_postings_count": 196,
+    "irrelevant_filtered_count": 213,
+    "unique_relevant_count": 0,
+    "within_date_window_count": 0,
+    "date_coverage_note": "Posting timestamps were unavailable from the source.",
+    "top_employers": [],
+    "providers_used": [
+      "arbeitnow"
+    ],
+    "location_scope_breakdown": {}
+  },
+  "compensation": {
+    "currency": null,
+    "period": null,
+    "min_salary": null,
+    "max_salary": null,
+    "median_salary": null,
+    "p25_salary": null,
+    "p75_salary": null,
+    "disclosed_count": 0,
+    "disclosed_percentage": 0.0,
+    "excluded_mixed_count": 0,
+    "caveats": [
+      "No relevant postings available for compensation analysis."
+    ]
+  },
+  "top_skills": [],
+  "insights": [
+    {
+      "finding": "No location-relevant postings were returned for 'Software Engineer' in 'Austin, Texas' from arbeitnow.",
+      "confidence": "Low",
+      "posting_count": 0,
+      "evidence_basis": "409 raw posting(s) retrieved across ['arbeitnow'], with 213 excluded for non-matching geography."
+    },
+    {
+      "finding": "Insufficient relevant postings to establish recurring skill demand patterns.",
+      "confidence": "Low",
+      "posting_count": 0,
+      "evidence_basis": "0 canonical skill matches extracted from relevant postings."
+    },
+    {
+      "finding": "Salary benchmarks cannot be established because 0% of relevant postings disclosed usable pay data.",
+      "confidence": "Low",
+      "posting_count": 0,
+      "evidence_basis": "No consistent currency + pay-period disclosures present in retrieved postings."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Mid-Level Software Engineer",
+    "salary_band": null,
+    "skills_to_emphasize": [],
+    "caveats": [
+      "Insufficient salary evidence in retrieved postings; benchmark compensation using employer pay bands or regional survey data.",
+      "Job-posting volume measures employer advertising demand, not candidate supply.",
+      "Sample size (0) is below the target of 25; validate locally before finalizing req strategy."
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "0 location-relevant postings were found in the configured public feed; local supply/demand cannot be verified and targeted sourcing is likely required."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What specific type of engineering role are you hiring for (e.g., Software, Mechanical, Civil)?",
+      "Which city or metro area in Texas should this role be targeted to?",
+      "What level of seniority is required for this position (e.g., Entry, Mid, Senior, Lead)?"
+    ],
+    "answers_received": {
+      "discipline": "Software",
+      "location_detail": "Austin, Texas",
+      "seniority": "mid-level"
+    },
+    "raw_postings_count": 409,
+    "unique_postings_count": 0,
+    "search_attempts": [
+      {
+        "attempt_number": 1,
+        "provider": "arbeitnow",
+        "query_terms": [
+          "Software Engineer"
+        ],
+        "location": "Austin, Texas",
+        "broadened": false,
+        "broadening_note": null,
+        "raw_fetched": 100,
+        "relevant_found": 0,
+        "error": null
+      },
+      {
+        "attempt_number": 2,
+        "provider": "arbeitnow",
+        "query_terms": [
+          "Engineer",
+          "Developer"
+        ],
+        "location": "Austin, Texas",
+        "broadened": true,
+        "broadening_note": "Broadening retry 1: expanded title keywords to ['Software Engineer', 'Engineer', 'Developer', 'Engineer'] and set work_mode=any while preserving target location 'Austin, Texas'.",
+        "raw_fetched": 118,
+        "relevant_found": 0,
+        "error": null
+      },
+      {
+        "attempt_number": 3,
+        "provider": "arbeitnow",
+        "query_terms": [
+          "Software",
+          "Engineering"
+        ],
+        "location": "Austin, Texas",
+        "broadened": true,
+        "broadening_note": "Broadening retry 2 (final): expanded to broader domain keywords ['Software', 'Engineering', 'Engineer'] to maximize coverage without fabricating local matches.",
+        "raw_fetched": 191,
+        "relevant_found": 0,
+        "error": null
+      }
+    ],
+    "providers_used": [
+      "arbeitnow"
+    ],
+    "assumptions": [
+      "Broadening retry 1: expanded title keywords to ['Software Engineer', 'Engineer', 'Developer', 'Engineer'] and set work_mode=any while preserving target location 'Austin, Texas'.",
+      "Broadening retry 2 (final): expanded to broader domain keywords ['Software', 'Engineering', 'Engineer'] to maximize coverage without fabricating local matches."
+    ],
+    "limitations": [
+      "0 postings matched 'Software Engineer' in 'Austin, Texas'. Configured public job APIs may have weak or no coverage for this geography.",
+      "Filtered out 213 posting(s) whose location/work-mode did not match 'Austin, Texas' (any).",
+      "No relevant postings available for compensation analysis.",
+      "Public job board API covering primarily European (especially Germany/DACH) and select remote roles; not comprehensive for non-European local markets.",
+      "Job postings reflect employer demand, not active candidate supply or applicant conversion rates.",
+      "In-memory LangGraph checkpointer persists thread state only within the current process lifetime."
+    ]
+  },
+  "data_quality": {
+    "coverage_summary": "0 unique relevant posting(s) analysed across 1 batch(es) (from 409 raw records; 196 duplicates, 213 out-of-scope filtered).",
+    "warnings": [
+      "0 postings matched 'Software Engineer' in 'Austin, Texas'. Configured public job APIs may have weak or no coverage for this geography.",
+      "Filtered out 213 posting(s) whose location/work-mode did not match 'Austin, Texas' (any).",
+      "No relevant postings available for compensation analysis.",
+      "Public job board API covering primarily European (especially Germany/DACH) and select remote roles; not comprehensive for non-European local markets."
+    ],
+    "batch_count": 1,
+    "total_analysed_in_batches": 0
+  }
+}

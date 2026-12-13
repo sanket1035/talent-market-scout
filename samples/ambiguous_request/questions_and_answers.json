@@ -1,0 +1,18 @@
+{
+  "thread_id": "scout-af854c798a",
+  "clarification_triggered": true,
+  "questions_asked": [
+    "What specific type of engineering role are you hiring for (e.g., Software, Mechanical, Civil)?",
+    "Which city or metro area in Texas should this role be targeted to?",
+    "What level of seniority is required for this position (e.g., Entry, Mid, Senior, Lead)?"
+  ],
+  "answers_received": {
+    "discipline": "Software",
+    "location_detail": "Austin, Texas",
+    "seniority": "mid-level"
+  },
+  "assumptions": [
+    "Broadening retry 1: expanded title keywords to ['Software Engineer', 'Engineer', 'Developer', 'Engineer'] and set work_mode=any while preserving target location 'Austin, Texas'.",
+    "Broadening retry 2 (final): expanded to broader domain keywords ['Software', 'Engineering', 'Engineer'] to maximize coverage without fabricating local matches."
+  ]
+}
