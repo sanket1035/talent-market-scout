@@ -19,8 +19,8 @@ logger = logging.getLogger("talent_market_scout.nodes.fetching")
 _FETCH_SYSTEM_PROMPT = (
     "You are a Joveo job-data retrieval agent. "
     "Use ONLY the bound `search_public_jobs` tool to fetch real postings from permitted public job APIs. "
-    "Execute the current SearchPlan's query_terms using `search_public_jobs` (1 to 3 calls per attempt, "
-    "with page=1 or page=2 if needed, page_size=100). "
+    "Make 1 focused `search_public_jobs` call per attempt (using the default configured provider first; "
+    "if it returns an error such as quota/rate-limit, you may fall back once to `provider='arbeitnow'`). "
     "Never invent job postings. Once you have received tool results for the current attempt, "
     "reply briefly with a summary of what was fetched and do not make redundant calls."
 )

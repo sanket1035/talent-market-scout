@@ -19,6 +19,7 @@ from app.nodes.fetching import fetch_agent_node, normalize_and_deduplicate_node
 from app.nodes.intake import assess_clarity_node, intake_request_node
 from app.nodes.planning import broaden_search_node, plan_search_node
 from app.nodes.reporting import build_structured_brief_node, render_outputs_node
+from app.providers.adzuna import AdzunaProvider
 from app.providers.arbeitnow import ArbeitnowProvider
 from app.providers.base import JobProvider
 from app.providers.remotive import RemotiveProvider
@@ -57,6 +58,12 @@ def build_default_providers(settings: Settings) -> Dict[str, JobProvider]:
             max_pages=settings.arbeitnow_max_pages,
         )
     }
+    if settings.has_adzuna_credentials:
+        providers["adzuna"] = AdzunaProvider(
+            app_id=settings.adzuna_app_id,
+            app_key=settings.adzuna_app_key,
+            timeout_seconds=settings.arbeitnow_timeout_seconds,
+        )
     if settings.enable_remotive:
         providers["remotive"] = RemotiveProvider(
             base_url=settings.remotive_base_url,
@@ -116,7 +123,8 @@ def build_scout_graph(
     active_providers = providers or build_default_providers(active_settings)
     active_checkpointer = checkpointer if checkpointer is not None else create_memory_checkpointer()
 
-    search_tool = create_job_search_tool(active_providers, default_provider="arbeitnow")
+    default_provider = "adzuna" if "adzuna" in active_providers else "arbeitnow"
+    search_tool = create_job_search_tool(active_providers, default_provider=default_provider)
     llm_with_tools = active_llm.bind_tools([search_tool])
     tool_node = ToolNode([search_tool])
 

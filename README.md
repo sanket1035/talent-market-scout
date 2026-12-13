@@ -11,7 +11,7 @@ Turns a hiring request into an evidence-backed talent market brief — live job 
 [![LangChain](https://img.shields.io/badge/LangChain-Tool%20Calling-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/)
 [![Gemini](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-4285F4?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Pydantic](https://img.shields.io/badge/Pydantic-v2%20Structured%20Output-E92063?logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
-[![Tests](https://img.shields.io/badge/Tests-34%20passing-2E8555?logo=pytest&logoColor=white)](#running-tests)
+[![Tests](https://img.shields.io/badge/Tests-36%20passing-2E8555?logo=pytest&logoColor=white)](#running-tests)
 [![License](https://img.shields.io/badge/license-view%20%26%20evaluate%20only-6c757d)](LICENSE)
 
 </div>
@@ -168,8 +168,8 @@ All automated tests run completely offline with mocked HTTP and LLM boundaries:
 
 ## Data Providers & Limitations
 
-- **Arbeitnow (`https://www.arbeitnow.com/api/job-board-api`)** is the active public live feed. Coverage is concentrated in Europe (especially Germany/DACH) and select remote jobs, and records do not contain structured salary fields.
-- **Adzuna** is modeled as an optional future `JobProvider` adapter (`app/providers/adzuna.py`) and is **not** required to run the agent.
+- **Arbeitnow (`https://www.arbeitnow.com/api/job-board-api`)** is the always-on public live feed (no key required). Coverage is concentrated in Europe (especially Germany/DACH) and select remote jobs, and records do not contain structured salary fields.
+- **Adzuna (`app/providers/adzuna.py`)** automatically activates as the default provider whenever `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` are set in `.env` (supporting India `in`, US `us`, UK `gb`, Germany `de`, etc. with structured `salary_min`/`salary_max`, caching, and `arbeitnow` fallback if quota is hit), and is **not** required to run the agent.
 - **No fabricated evidence**: Missing salary data suppresses numeric salary recommendations (`salary_band = null`), and job-posting volume is explicitly caveated as employer demand rather than candidate supply.
 
 See [docs/limitations.md](docs/limitations.md) and [docs/assessment_writeup.md](docs/assessment_writeup.md) for full details.

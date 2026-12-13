@@ -1,0 +1,48 @@
+{
+  "count": 2,
+  "results": [
+    {
+      "id": "4892011123",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "Bengaluru Analytics Pvt Ltd"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka",
+        "area": ["India", "Karnataka", "Bangalore"]
+      },
+      "description": "Looking for a Data Analyst with SQL, Python, Tableau, and Postgres skills.",
+      "created": "2026-12-10T09:30:00Z",
+      "redirect_url": "https://www.adzuna.in/details/4892011123",
+      "salary_min": 1200000,
+      "salary_max": 1800000,
+      "salary_is_predicted": "0",
+      "contract_type": "permanent",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+      }
+    },
+    {
+      "id": "4892011124",
+      "title": "Junior Business Analyst",
+      "company": {
+        "display_name": "FinData India"
+      },
+      "location": {
+        "display_name": "Bengaluru",
+        "area": ["India", "Karnataka", "Bangalore"]
+      },
+      "description": "Excel, Power BI, and SQL reporting.",
+      "created": "2026-12-11T11:00:00Z",
+      "redirect_url": "https://www.adzuna.in/details/4892011124",
+      "salary_min": 700000,
+      "salary_max": 900000,
+      "salary_is_predicted": "1",
+      "category": {
+        "label": "Consultancy Jobs"
+      }
+    }
+  ]
+}

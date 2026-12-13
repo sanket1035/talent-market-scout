@@ -42,11 +42,12 @@ def _build_fetch_instruction(plan: SearchPlan) -> str:
     terms_str = ", ".join(f'"{t}"' for t in plan.query_terms)
     return (
         f"Execute search attempt #{plan.attempt_number}.\n"
-        f"Search terms to try via `search_public_jobs`: [{terms_str}].\n"
+        f"Search terms available for `search_public_jobs`: [{terms_str}].\n"
         f"Target location: '{plan.location}', work_mode: '{plan.work_mode}', "
         f"target_postings: {plan.target_postings}.\n"
         f"Strategy rationale: {plan.rationale}\n"
-        "Call `search_public_jobs` with the best query term(s) (1-3 calls max for this attempt, page=1, page_size=100), "
+        "Call `search_public_jobs` with the single best query term first (1 call with page=1, page_size=50) "
+        "to conserve API call quotas. Only make a 2nd call if the first call returns an error or 0 postings, "
         "then summarize what was retrieved without inventing any jobs."
     )
 

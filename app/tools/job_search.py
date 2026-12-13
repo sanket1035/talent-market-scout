@@ -33,7 +33,10 @@ class JobSearchToolInput(BaseModel):
         description="Maximum postings to return from this call (1..100).",
     )
     work_mode: WorkMode = Field(default="any", description="Work mode preference: remote, hybrid, onsite, or any.")
-    provider: str = Field(default="arbeitnow", description="Configured provider name (default: 'arbeitnow').")
+    provider: Optional[str] = Field(
+        default=None,
+        description="Optional provider name override (leave unset to use the default active provider).",
+    )
 
 
 def create_job_search_tool(
@@ -52,7 +55,7 @@ def create_job_search_tool(
         page: int = 1,
         page_size: int = 50,
         work_mode: WorkMode = "any",
-        provider: str = default_provider,
+        provider: Optional[str] = None,
     ) -> str:
         """Search permitted public job-board APIs for current job postings matching a role and location."""
         chosen_name = (provider or default_provider).strip().lower()
