@@ -1,147 +1,229 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "scope": "Role: Data Analyst | Location: Bangalore | Work mode: any | Window: 30d | Providers: arbeitnow",
-  "generated_at": "2026-12-13T09:17:06.077696Z",
-  "summary": "Public job-board retrieval for 'Data Analyst' in 'Bangalore' returned 136 raw posting(s) but 0 location-relevant matches. The active provider (arbeitnow) has limited coverage in this geography, so local market volume and pay cannot be verified without a region-specific board.",
+  "scope": "Role: Data Analyst | Location: Bangalore | Work mode: any | Window: 30d | Providers: adzuna",
+  "generated_at": "2026-12-13T16:28:25.119144Z",
+  "summary": "The talent market for mid-level Data Analyst roles in Bangalore features 50 active relevant postings driven by 10 competing employers. SQL and Python are the most prominent skills requested, appearing in multiple job descriptions.",
   "market_snapshot": {
-    "raw_postings_count": 136,
-    "duplicate_postings_count": 37,
-    "irrelevant_filtered_count": 99,
-    "unique_relevant_count": 0,
-    "within_date_window_count": 0,
-    "date_coverage_note": "Posting timestamps were unavailable from the source.",
-    "top_employers": [],
-    "providers_used": [
-      "arbeitnow"
+    "raw_postings_count": 50,
+    "duplicate_postings_count": 0,
+    "irrelevant_filtered_count": 0,
+    "unique_relevant_count": 50,
+    "within_date_window_count": 11,
+    "date_coverage_note": "11 of 50 dated postings fall within the last 30 days.",
+    "top_employers": [
+      {
+        "company": "Multi Recruit",
+        "posting_count": 3
+      },
+      {
+        "company": "Wissen Technology",
+        "posting_count": 2
+      },
+      {
+        "company": "GE Vernova",
+        "posting_count": 2
+      },
+      {
+        "company": "Amagi Media Labs",
+        "posting_count": 2
+      },
+      {
+        "company": "Cisco",
+        "posting_count": 2
+      },
+      {
+        "company": "Rentomojo",
+        "posting_count": 1
+      },
+      {
+        "company": "GreedyGame",
+        "posting_count": 1
+      },
+      {
+        "company": "Smiths Detection",
+        "posting_count": 1
+      },
+      {
+        "company": "Eurofins GSC IT DC",
+        "posting_count": 1
+      },
+      {
+        "company": "Amicus Therapeutics",
+        "posting_count": 1
+      }
     ],
-    "location_scope_breakdown": {}
+    "providers_used": [
+      "adzuna"
+    ],
+    "location_scope_breakdown": {
+      "local": 50
+    }
   },
   "compensation": {
-    "currency": null,
-    "period": null,
-    "min_salary": null,
-    "max_salary": null,
-    "median_salary": null,
-    "p25_salary": null,
-    "p75_salary": null,
-    "disclosed_count": 0,
-    "disclosed_percentage": 0.0,
+    "currency": "INR",
+    "period": "annual",
+    "min_salary": 100000.0,
+    "max_salary": 3500000.0,
+    "median_salary": 925000.0,
+    "p25_salary": 675000.0,
+    "p75_salary": 1387500.0,
+    "disclosed_count": 26,
+    "disclosed_percentage": 52.0,
     "excluded_mixed_count": 0,
-    "caveats": [
-      "No relevant postings available for compensation analysis."
-    ]
+    "caveats": []
   },
-  "top_skills": [],
+  "top_skills": [
+    {
+      "skill": "SQL",
+      "posting_count": 15,
+      "percentage": 30.0
+    },
+    {
+      "skill": "Python",
+      "posting_count": 9,
+      "percentage": 18.0
+    },
+    {
+      "skill": "Excel",
+      "posting_count": 6,
+      "percentage": 12.0
+    },
+    {
+      "skill": "Power BI",
+      "posting_count": 3,
+      "percentage": 6.0
+    },
+    {
+      "skill": "Apache Spark",
+      "posting_count": 2,
+      "percentage": 4.0
+    },
+    {
+      "skill": "Data Visualization",
+      "posting_count": 2,
+      "percentage": 4.0
+    },
+    {
+      "skill": "ETL",
+      "posting_count": 2,
+      "percentage": 4.0
+    },
+    {
+      "skill": "ELT",
+      "posting_count": 2,
+      "percentage": 4.0
+    },
+    {
+      "skill": "Machine Learning",
+      "posting_count": 1,
+      "percentage": 2.0
+    },
+    {
+      "skill": "NumPy",
+      "posting_count": 1,
+      "percentage": 2.0
+    },
+    {
+      "skill": "PostgreSQL",
+      "posting_count": 1,
+      "percentage": 2.0
+    },
+    {
+      "skill": "Pandas",
+      "posting_count": 1,
+      "percentage": 2.0
+    },
+    {
+      "skill": "BigQuery",
+      "posting_count": 1,
+      "percentage": 2.0
+    },
+    {
+      "skill": "Data Modeling",
+      "posting_count": 1,
+      "percentage": 2.0
+    },
+    {
+      "skill": "Tableau",
+      "posting_count": 1,
+      "percentage": 2.0
+    }
+  ],
   "insights": [
     {
-      "finding": "No location-relevant postings were returned for 'Data Analyst' in 'Bangalore' from arbeitnow.",
-      "confidence": "Low",
-      "posting_count": 0,
-      "evidence_basis": "136 raw posting(s) retrieved across ['arbeitnow'], with 99 excluded for non-matching geography."
+      "finding": "Observed 50 unique relevant posting(s) for 'Data Analyst' in 'Bangalore', led by Multi Recruit (3), Wissen Technology (2), GE Vernova (2).",
+      "confidence": "High",
+      "posting_count": 50,
+      "evidence_basis": "Deduplicated from 50 raw posting(s) (0 duplicates removed). 11 of 50 dated postings fall within the last 30 days."
     },
     {
-      "finding": "Insufficient relevant postings to establish recurring skill demand patterns.",
-      "confidence": "Low",
-      "posting_count": 0,
-      "evidence_basis": "0 canonical skill matches extracted from relevant postings."
+      "finding": "Most frequently requested skills are SQL (15/50, 30.0%), Python (9/50, 18.0%), Excel (6/50, 12.0%).",
+      "confidence": "Medium",
+      "posting_count": 15,
+      "evidence_basis": "Skill frequencies count each canonicalized skill at most once per unique relevant posting."
     },
     {
-      "finding": "Salary benchmarks cannot be established because 0% of relevant postings disclosed usable pay data.",
-      "confidence": "Low",
-      "posting_count": 0,
-      "evidence_basis": "No consistent currency + pay-period disclosures present in retrieved postings."
+      "finding": "Pay is disclosed in 26 of 50 posting(s) (52.0%), with median INR 925,000 (annual) and interquartile range INR 675,000–INR 1,387,500.",
+      "confidence": "High",
+      "posting_count": 26,
+      "evidence_basis": "Computed deterministically from 26 INR/annual disclosure(s)."
     }
   ],
   "recommendations": {
     "suggested_title": "Mid-Level Data Analyst",
-    "salary_band": null,
-    "skills_to_emphasize": [],
+    "salary_band": "INR 675,000 – INR 1,387,500 (annual, middle 50% of disclosed postings)",
+    "skills_to_emphasize": [
+      "SQL",
+      "Python",
+      "Excel",
+      "Power BI",
+      "Apache Spark"
+    ],
     "caveats": [
-      "Insufficient salary evidence in retrieved postings; benchmark compensation using employer pay bands or regional survey data.",
-      "Job-posting volume measures employer advertising demand, not candidate supply.",
-      "Sample size (0) is below the target of 25; validate locally before finalizing req strategy."
+      "Job-posting volume measures employer advertising demand, not candidate supply."
     ]
   },
   "hiring_outlook": {
-    "label": "Hard to fill",
-    "reason": "0 location-relevant postings were found in the configured public feed; local supply/demand cannot be verified and targeted sourcing is likely required."
+    "label": "Competitive",
+    "reason": "50 active relevant postings across 10 employers indicate strong competing demand for overlapping skills (job-ad volume reflects demand, not candidate supply)."
   },
   "run_notes": {
     "questions_asked": [],
     "answers_received": {},
-    "raw_postings_count": 136,
-    "unique_postings_count": 0,
+    "raw_postings_count": 50,
+    "unique_postings_count": 50,
     "search_attempts": [
       {
         "attempt_number": 1,
-        "provider": "arbeitnow",
+        "provider": "adzuna",
         "query_terms": [
           "Data Analyst"
         ],
         "location": "Bangalore",
         "broadened": false,
         "broadening_note": null,
-        "raw_fetched": 21,
-        "relevant_found": 0,
-        "error": null
-      },
-      {
-        "attempt_number": 2,
-        "provider": "arbeitnow",
-        "query_terms": [
-          "Analyst",
-          "Business Intelligence",
-          "Data"
-        ],
-        "location": "Bangalore",
-        "broadened": true,
-        "broadening_note": "Broadening retry 1: expanded title keywords to ['Data Analyst', 'Analyst', 'Business Intelligence', 'Data'] and set work_mode=any while preserving target location 'Bangalore'.",
-        "raw_fetched": 95,
-        "relevant_found": 0,
-        "error": null
-      },
-      {
-        "attempt_number": 3,
-        "provider": "arbeitnow",
-        "query_terms": [
-          "Analytics"
-        ],
-        "location": "Bangalore",
-        "broadened": true,
-        "broadening_note": "Broadening retry 2 (final): expanded to broader domain keywords ['Data', 'Analytics', 'Analyst'] to maximize coverage without fabricating local matches.",
-        "raw_fetched": 20,
-        "relevant_found": 0,
+        "raw_fetched": 50,
+        "relevant_found": 50,
         "error": null
       }
     ],
     "providers_used": [
-      "arbeitnow"
+      "adzuna"
     ],
-    "assumptions": [
-      "Broadening retry 1: expanded title keywords to ['Data Analyst', 'Analyst', 'Business Intelligence', 'Data'] and set work_mode=any while preserving target location 'Bangalore'.",
-      "Broadening retry 2 (final): expanded to broader domain keywords ['Data', 'Analytics', 'Analyst'] to maximize coverage without fabricating local matches."
-    ],
+    "assumptions": [],
     "limitations": [
-      "0 postings matched 'Data Analyst' in 'Bangalore'. Configured public job APIs may have weak or no coverage for this geography.",
-      "Filtered out 99 posting(s) whose location/work-mode did not match 'Bangalore' (any).",
-      "No relevant postings available for compensation analysis.",
-      "Public job board API covering primarily European (especially Germany/DACH) and select remote roles; not comprehensive for non-European local markets.",
-      "Tool-calling agent encountered an error (GoogleRateLimitError); proceeding with collected data.",
+      "Adzuna Jobs API v1 (country='in', currency='INR').",
       "Job postings reflect employer demand, not active candidate supply or applicant conversion rates.",
       "In-memory LangGraph checkpointer persists thread state only within the current process lifetime."
     ]
   },
   "data_quality": {
-    "coverage_summary": "0 unique relevant posting(s) analysed across 1 batch(es) (from 136 raw records; 37 duplicates, 99 out-of-scope filtered).",
+    "coverage_summary": "50 unique relevant posting(s) analysed across 1 batch(es) (from 50 raw records; 0 duplicates, 0 out-of-scope filtered).",
     "warnings": [
-      "0 postings matched 'Data Analyst' in 'Bangalore'. Configured public job APIs may have weak or no coverage for this geography.",
-      "Filtered out 99 posting(s) whose location/work-mode did not match 'Bangalore' (any).",
-      "No relevant postings available for compensation analysis.",
-      "Public job board API covering primarily European (especially Germany/DACH) and select remote roles; not comprehensive for non-European local markets.",
-      "Tool-calling agent encountered an error (GoogleRateLimitError); proceeding with collected data."
+      "Adzuna Jobs API v1 (country='in', currency='INR')."
     ],
     "batch_count": 1,
-    "total_analysed_in_batches": 0
+    "total_analysed_in_batches": 50
   }
 }

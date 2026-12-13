@@ -1,75 +1,93 @@
 # Talent Market Brief — Data Analyst / Bangalore
 
-- **Generated (UTC):** 2026-12-13 09:17:06 UTC
-- **Scope:** Role: Data Analyst | Location: Bangalore | Work mode: any | Window: 30d | Providers: arbeitnow
+- **Generated (UTC):** 2026-12-13 16:28:25 UTC
+- **Scope:** Role: Data Analyst | Location: Bangalore | Work mode: any | Window: 30d | Providers: adzuna
 
 ## Executive Summary
 
-Public job-board retrieval for 'Data Analyst' in 'Bangalore' returned 136 raw posting(s) but 0 location-relevant matches. The active provider (arbeitnow) has limited coverage in this geography, so local market volume and pay cannot be verified without a region-specific board.
+The talent market for mid-level Data Analyst roles in Bangalore features 50 active relevant postings driven by 10 competing employers. SQL and Python are the most prominent skills requested, appearing in multiple job descriptions.
 
 ## Market Snapshot
 
-- **Raw postings retrieved:** 136
-- **Duplicates removed:** 37
-- **Out-of-scope filtered:** 99
-- **Unique relevant postings:** 0
-- **Providers:** arbeitnow
-- **Recency:** Posting timestamps were unavailable from the source.
-- **Top hiring employers:** None observed in relevant postings
+- **Raw postings retrieved:** 50
+- **Duplicates removed:** 0
+- **Out-of-scope filtered:** 0
+- **Unique relevant postings:** 50
+- **Providers:** adzuna
+- **Recency:** 11 of 50 dated postings fall within the last 30 days.
+- **Top hiring employers:**
+  - Multi Recruit: 3
+  - Wissen Technology: 2
+  - GE Vernova: 2
+  - Amagi Media Labs: 2
+  - Cisco: 2
+  - Rentomojo: 1
+  - GreedyGame: 1
+  - Smiths Detection: 1
+  - Eurofins GSC IT DC: 1
+  - Amicus Therapeutics: 1
 
 ## Compensation
 
-- **Salary disclosure:** 0 of 0 (0.0%)
-- **Salary benchmark:** Not available (insufficient consistent currency/period disclosures)
-- **Compensation caveats:**
-  - No relevant postings available for compensation analysis.
+- **Currency / Period:** INR / annual
+- **Range (Min – Max):** INR 100,000 – INR 3,500,000
+- **Median:** INR 925,000
+- **Middle 50% (P25 – P75):** INR 675,000 – INR 1,387,500
+- **Salary disclosure:** 26 of 50 (52.0%)
 
 ## Most-Requested Skills
 
-No recurring skills observed across relevant postings.
+_Denominator: 50 unique relevant posting(s); each skill counted at most once per posting._
+
+| Skill | Postings | Share |
+| --- | ---: | ---: |
+| SQL | 15 | 30.0% |
+| Python | 9 | 18.0% |
+| Excel | 6 | 12.0% |
+| Power BI | 3 | 6.0% |
+| Apache Spark | 2 | 4.0% |
+| Data Visualization | 2 | 4.0% |
+| ETL | 2 | 4.0% |
+| ELT | 2 | 4.0% |
+| Machine Learning | 1 | 2.0% |
+| NumPy | 1 | 2.0% |
+| PostgreSQL | 1 | 2.0% |
+| Pandas | 1 | 2.0% |
+| BigQuery | 1 | 2.0% |
+| Data Modeling | 1 | 2.0% |
+| Tableau | 1 | 2.0% |
 
 ## Key Insights
 
-1. **[Low Confidence | 0 posting(s)]** No location-relevant postings were returned for 'Data Analyst' in 'Bangalore' from arbeitnow.
-   - _Evidence basis:_ 136 raw posting(s) retrieved across ['arbeitnow'], with 99 excluded for non-matching geography.
-2. **[Low Confidence | 0 posting(s)]** Insufficient relevant postings to establish recurring skill demand patterns.
-   - _Evidence basis:_ 0 canonical skill matches extracted from relevant postings.
-3. **[Low Confidence | 0 posting(s)]** Salary benchmarks cannot be established because 0% of relevant postings disclosed usable pay data.
-   - _Evidence basis:_ No consistent currency + pay-period disclosures present in retrieved postings.
+1. **[High Confidence | 50 posting(s)]** Observed 50 unique relevant posting(s) for 'Data Analyst' in 'Bangalore', led by Multi Recruit (3), Wissen Technology (2), GE Vernova (2).
+   - _Evidence basis:_ Deduplicated from 50 raw posting(s) (0 duplicates removed). 11 of 50 dated postings fall within the last 30 days.
+2. **[Medium Confidence | 15 posting(s)]** Most frequently requested skills are SQL (15/50, 30.0%), Python (9/50, 18.0%), Excel (6/50, 12.0%).
+   - _Evidence basis:_ Skill frequencies count each canonicalized skill at most once per unique relevant posting.
+3. **[High Confidence | 26 posting(s)]** Pay is disclosed in 26 of 50 posting(s) (52.0%), with median INR 925,000 (annual) and interquartile range INR 675,000–INR 1,387,500.
+   - _Evidence basis:_ Computed deterministically from 26 INR/annual disclosure(s).
 
 ## Hiring Recommendations
 
 - **Suggested Job Title:** Mid-Level Data Analyst
-- **Suggested Salary Band:** Insufficient salary evidence
-- **Skills to Emphasize:** None identified from sample
+- **Suggested Salary Band:** INR 675,000 – INR 1,387,500 (annual, middle 50% of disclosed postings)
+- **Skills to Emphasize:** SQL, Python, Excel, Power BI, Apache Spark
 - **Recommendation caveats:**
-  - Insufficient salary evidence in retrieved postings; benchmark compensation using employer pay bands or regional survey data.
   - Job-posting volume measures employer advertising demand, not candidate supply.
-  - Sample size (0) is below the target of 25; validate locally before finalizing req strategy.
 
 ## Hiring Outlook
 
-- **Outlook:** **Hard to fill**
-- **Reason:** 0 location-relevant postings were found in the configured public feed; local supply/demand cannot be verified and targeted sourcing is likely required.
+- **Outlook:** **Competitive**
+- **Reason:** 50 active relevant postings across 10 employers indicate strong competing demand for overlapping skills (job-ad volume reflects demand, not candidate supply).
 
 ## Run Notes & Data Quality
 
-- **Coverage:** 0 unique relevant posting(s) analysed across 1 batch(es) (from 136 raw records; 37 duplicates, 99 out-of-scope filtered).
-- **Batch processing:** 1 batch(es), 0 posting(s) analysed
-- **Raw / Unique postings:** 136 / 0
+- **Coverage:** 50 unique relevant posting(s) analysed across 1 batch(es) (from 50 raw records; 0 duplicates, 0 out-of-scope filtered).
+- **Batch processing:** 1 batch(es), 50 posting(s) analysed
+- **Raw / Unique postings:** 50 / 50
 - **Clarification questions asked:** None (request was sufficiently clear)
 - **Search attempts:**
-  - Attempt 1 [arbeitnow]: queries=['Data Analyst'], location='Bangalore', raw_fetched=21, cumulative_relevant=0
-  - Attempt 2 (broadened) [arbeitnow]: queries=['Analyst', 'Business Intelligence', 'Data'], location='Bangalore', raw_fetched=95, cumulative_relevant=0
-  - Attempt 3 (broadened) [arbeitnow]: queries=['Analytics'], location='Bangalore', raw_fetched=20, cumulative_relevant=0
-- **Assumptions:**
-  - Broadening retry 1: expanded title keywords to ['Data Analyst', 'Analyst', 'Business Intelligence', 'Data'] and set work_mode=any while preserving target location 'Bangalore'.
-  - Broadening retry 2 (final): expanded to broader domain keywords ['Data', 'Analytics', 'Analyst'] to maximize coverage without fabricating local matches.
+  - Attempt 1 [adzuna]: queries=['Data Analyst'], location='Bangalore', raw_fetched=50, cumulative_relevant=50
 - **Limitations:**
-  - 0 postings matched 'Data Analyst' in 'Bangalore'. Configured public job APIs may have weak or no coverage for this geography.
-  - Filtered out 99 posting(s) whose location/work-mode did not match 'Bangalore' (any).
-  - No relevant postings available for compensation analysis.
-  - Public job board API covering primarily European (especially Germany/DACH) and select remote roles; not comprehensive for non-European local markets.
-  - Tool-calling agent encountered an error (GoogleRateLimitError); proceeding with collected data.
+  - Adzuna Jobs API v1 (country='in', currency='INR').
   - Job postings reflect employer demand, not active candidate supply or applicant conversion rates.
   - In-memory LangGraph checkpointer persists thread state only within the current process lifetime.

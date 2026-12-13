@@ -35,7 +35,7 @@ Joveo Customer Success Managers (CSMs), staffing partners, and employers routine
 - **Human-in-the-Loop Clarification (`interrupt` / `Command(resume=...)`)**: Clear requests (e.g. `Data Analyst` in `Bangalore`) run directly; ambiguous requests (e.g. `Engineer` in `Texas`) pause to ask 1–3 targeted questions and resume on the same `thread_id`.
 - **Real LLM Tool Calling (`@tool` + `bind_tools` + `ToolNode`)**: Gemini selects and invokes `search_public_jobs` within a bounded tool-execution loop (`max_tool_cycles`).
 - **Controlled Search Broadening**: Automatically broadens sparse searches up to **2 retries** without silently converting local city searches into unrelated global remote postings.
-- **Provider Abstraction**: Primary live adapter for [Arbeitnow](https://www.arbeitnow.com/api/job-board-api), optional remote-only adapter for Remotive (`ENABLE_REMOTIVE=true`), and a non-blocking adapter boundary for future Adzuna integration.
+- **Provider Abstraction**: Supports live **Adzuna Jobs API v1** (auto-enabled when `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` are configured), keyless [Arbeitnow](https://www.arbeitnow.com/api/job-board-api) as a built-in fallback/EU feed, and optional Remotive (`ENABLE_REMOTIVE=true`).
 - **Deterministic Analytics & >200-Posting Batching**: Normalization, deduplication, single-count-per-posting skill frequencies, non-mixed currency/period compensation percentiles, and multi-batch merging (`<= 200` postings per batch) run deterministically in Python.
 - **Dual Output**: Validated Pydantic `MarketBrief` serialized to `market_brief.json` and rendered 1:1 into `market_brief.md`.
 
@@ -86,12 +86,12 @@ talent-market-scout/
 │   ├── schemas/               # HiringRequest, JobPosting, AggregateAnalysis, MarketBrief
 │   ├── nodes/                 # intake, clarification, planning, fetching, analysis, reporting
 │   ├── tools/                 # LangChain @tool search_public_jobs
-│   ├── providers/             # base protocol, arbeitnow, optional remotive, adzuna stub
+│   ├── providers/             # base protocol, adzuna, arbeitnow, optional remotive
 │   ├── services/              # llm, normalization, deduplication, compensation, analysis
-│   └── ui/                    # minimal Web UI dashboard with HITL pause/resume support
-├── tests/                     # Offline pytest suite + Arbeitnow JSON fixture
+│   └── ui/                    # editorial Web UI dashboard with HITL pause/resume & PDF export
+├── tests/                     # Offline pytest suite + provider fixtures
 ├── samples/                   # Two live sample runs (clear_request & ambiguous_request)
-├── docs/                      # architecture.md, assessment_writeup.md, demo_script.md, limitations.md
+├── docs/                      # architecture.md, assessment_writeup.md, limitations.md
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -120,8 +120,8 @@ talent-market-scout/
 
 ## Usage
 
-### Web Dashboard UI (Recommended for Demo)
-Start the local web UI (`http://127.0.0.1:8000`) — supports interactive HITL pause/resume (`interrupt()` / `Command(resume=...)`), live KPI metrics, skill & employer bar charts, Markdown/JSON previews, and report downloads:
+### Web Dashboard UI
+Start the local web UI (`http://127.0.0.1:8000`) — supports interactive HITL pause/resume (`interrupt()` / `Command(resume=...)`), live KPI metrics, skill & employer bar charts, Markdown/JSON previews, and print-ready PDF export:
 ```powershell
 .\.venv\Scripts\python.exe -m app.ui.server
 ```
@@ -163,8 +163,8 @@ All automated tests run completely offline with mocked HTTP and LLM boundaries:
 
 ## Sample Outputs
 
-- [samples/clear_request/](samples/clear_request/market_brief.md): `Data Analyst, Bangalore` — skips clarification, attempts 3 live Arbeitnow search rounds (initial + 2 broadening retries), and honestly reports `0` local Bangalore matches and `0%` salary disclosure.
-- [samples/ambiguous_request/](samples/ambiguous_request/market_brief.md): `Engineer, Texas` — pauses via `interrupt()`, records 3 targeted clarification Q&As in `questions_and_answers.json`, resumes the same `thread_id` via `Command(resume=...)`, and runs live retrieval.
+- [samples/clear_request/](samples/clear_request/market_brief.md): `Data Analyst, Bangalore` — skips clarification (`is_clear=True`), retrieves `50` live Adzuna India postings (`26` INR salary disclosures, median `INR 925,000`), and produces ranked skills and employer demand.
+- [samples/ambiguous_request/](samples/ambiguous_request/market_brief.md): `Engineer, Texas` — pauses via `interrupt()`, records 3 targeted clarification Q&As in `questions_and_answers.json`, resumes the same `thread_id` via `Command(resume=...)`, broadens search once (`5` → `26` relevant Austin, Texas postings), and reports `USD` salary benchmarks.
 
 ## Data Providers & Limitations
 
@@ -182,7 +182,7 @@ See [docs/limitations.md](docs/limitations.md) and [docs/assessment_writeup.md](
 
 ## Production Readiness Roadmap
 
-Before production deployment, add a persistent database-backed checkpointer (`PostgresSaver`), activate regional/licensed job-board adapters (e.g., Adzuna), store secrets in a vault/secret manager, and enable distributed rate-limiting and observability.
+Before production deployment, add a persistent database-backed checkpointer (`PostgresSaver`), upgrade to production-tier regional job-board quotas, store secrets in a vault/secret manager, and enable distributed rate-limiting and observability.
 
 ## License
 

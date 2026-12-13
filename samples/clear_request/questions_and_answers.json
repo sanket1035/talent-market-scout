@@ -1,10 +1,7 @@
 {
-  "thread_id": "scout-3c8625cc38",
+  "thread_id": "scout-00e99e1987",
   "clarification_triggered": false,
   "questions_asked": [],
   "answers_received": {},
-  "assumptions": [
-    "Broadening retry 1: expanded title keywords to ['Data Analyst', 'Analyst', 'Business Intelligence', 'Data'] and set work_mode=any while preserving target location 'Bangalore'.",
-    "Broadening retry 2 (final): expanded to broader domain keywords ['Data', 'Analytics', 'Analyst'] to maximize coverage without fabricating local matches."
-  ]
+  "assumptions": []
 }

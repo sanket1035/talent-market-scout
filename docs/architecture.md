@@ -59,9 +59,9 @@ All node transitions read and return explicit fields on `ScoutState`:
 ## 4. Provider Abstraction
 
 - `JobProvider` (`app/providers/base.py`) defines a clean protocol with typed errors (`ProviderTimeoutError`, `ProviderRateLimitError`, `ProviderUnavailableError`, `ProviderInvalidResponseError`, `ProviderNotConfiguredError`).
-- `ArbeitnowProvider` (`app/providers/arbeitnow.py`) is the primary live adapter (`https://www.arbeitnow.com/api/job-board-api`), with bounded retries, per-page in-run caching, timeouts, and strict schema validation.
+- `AdzunaProvider` (`app/providers/adzuna.py`) activates automatically when `ADZUNA_APP_ID`/`ADZUNA_APP_KEY` are configured, inferring national market codes (`in`, `us`, `gb`, `de`, etc.), caching queries, and mapping structured `salary_min`/`salary_max` fields (raising `ProviderNotConfiguredError` if invoked without credentials).
+- `ArbeitnowProvider` (`app/providers/arbeitnow.py`) serves as an always-on keyless public feed (`https://www.arbeitnow.com/api/job-board-api`) and automatic fallback, with bounded retries, per-page caching, and strict schema validation.
 - `RemotiveProvider` (`app/providers/remotive.py`) is an optional remote-only adapter (`ENABLE_REMOTIVE=false` by default).
-- `AdzunaProvider` (`app/providers/adzuna.py`) provides the future adapter boundary and raises `ProviderNotConfiguredError` when credentials are absent without fabricating data.
 
 ## 5. Deterministic vs. LLM Responsibilities
 
