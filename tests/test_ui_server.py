@@ -43,11 +43,17 @@ def test_ui_server_clear_and_ambiguous_hitl_flow(sample_settings, tmp_path: Path
     thread.start()
 
     try:
-        # 1. Check UI page serves HTML
+        # 1. Check UI page and favicon serve cleanly
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as resp:
             assert resp.status == 200
             html = resp.read().decode("utf-8")
             assert "Joveo Talent Market Scout" in html
+            assert "/favicon.svg" in html
+
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/favicon.svg", timeout=5) as fav_resp:
+            assert fav_resp.status == 200
+            assert "image/svg+xml" in (fav_resp.headers.get("Content-Type") or "")
+            assert b"<svg" in fav_resp.read()
 
         # 2. Ambiguous request triggers interrupt
         req = urllib.request.Request(

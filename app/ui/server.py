@@ -20,7 +20,8 @@ from app.config import get_settings
 from app.graph import build_scout_graph
 from app.logging_config import configure_logging, redact_secrets
 
-_STATIC_INDEX = Path(__file__).parent / "static" / "index.html"
+_STATIC_DIR = Path(__file__).parent / "static"
+_STATIC_INDEX = _STATIC_DIR / "index.html"
 
 
 def _slugify(text: str) -> str:
@@ -129,6 +130,17 @@ def make_handler(service: ScoutWebService, html_bytes: Optional[bytes] = None) -
             if self.path == "/api/health":
                 self._send_json(HTTPStatus.OK, {"status": "ok"})
                 return
+            if self.path in {"/favicon.svg", "/favicon.ico"}:
+                fav_file = _STATIC_DIR / "favicon.svg"
+                if fav_file.is_file():
+                    data = fav_file.read_bytes()
+                    self.send_response(HTTPStatus.OK)
+                    self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("Cache-Control", "public, max-age=86400")
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
 
         def do_POST(self) -> None:  # noqa: N802
