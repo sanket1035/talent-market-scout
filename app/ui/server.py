@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import threading
 import uuid
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -58,18 +60,21 @@ class ScoutWebService:
     def __init__(self, graph: Any, output_root: Path = Path("outputs")) -> None:
         self.graph = graph
         self.output_root = output_root
+        self._lock = threading.Lock()
         self._requests_by_thread: Dict[str, Dict[str, Any]] = {}
 
     def start_run(self, raw_request: Dict[str, Any]) -> Dict[str, Any]:
         thread_id = f"scout-ui-{uuid.uuid4().hex[:8]}"
-        self._requests_by_thread[thread_id] = raw_request
+        with self._lock:
+            self._requests_by_thread[thread_id] = raw_request
         config = {"configurable": {"thread_id": thread_id}}
         result = self.graph.invoke({"raw_request": raw_request, "thread_id": thread_id}, config=config)
         return self._format_result(thread_id, result)
 
     def resume_run(self, thread_id: str, answers: Dict[str, str]) -> Dict[str, Any]:
-        if thread_id not in self._requests_by_thread:
-            raise KeyError(f"Unknown or expired thread_id '{thread_id}'.")
+        with self._lock:
+            if thread_id not in self._requests_by_thread:
+                raise KeyError(f"Unknown or expired thread_id '{thread_id}'.")
         config = {"configurable": {"thread_id": thread_id}}
         result = self.graph.invoke(Command(resume=answers), config=config)
         return self._format_result(thread_id, result)
@@ -179,9 +184,13 @@ def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
 
 
 def main() -> int:
+    env_port = os.getenv("PORT")
+    default_host = os.getenv("HOST", "0.0.0.0" if env_port else "127.0.0.1")
+    default_port = int(env_port) if env_port and env_port.isdigit() else 8000
+
     parser = argparse.ArgumentParser(description="Run Talent Market Scout Web UI")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--host", default=default_host)
+    parser.add_argument("--port", type=int, default=default_port)
     args = parser.parse_args()
     run_server(host=args.host, port=args.port)
     return 0

@@ -126,6 +126,12 @@ Start the local web UI (`http://127.0.0.1:8000`) — supports interactive HITL p
 .\.venv\Scripts\python.exe -m app.ui.server
 ```
 
+### Deploy to Render / Railway (Optional Live URL)
+The repository includes [render.yaml](render.yaml) and [Procfile](Procfile), and `app.ui.server` automatically binds `0.0.0.0:$PORT` when `PORT` is set:
+1. Create a new **Web Service** on Render (or Railway) connected to this GitHub repository.
+2. Build command: `pip install -r requirements.txt` · Start command: `python -u -m app.ui.server` · Health check: `/api/health`.
+3. Add environment variable `GOOGLE_API_KEY` (and `GOOGLE_MODEL=gemini-3.5-flash-lite`).
+
 ### Interactive CLI
 ```powershell
 .\.venv\Scripts\python.exe -m app.main
