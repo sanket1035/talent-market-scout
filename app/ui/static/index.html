@@ -440,11 +440,22 @@
     @media (max-width: 700px) {
       .sheet { padding: 22px 18px 32px; }
     }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .card, .kpi, .insight-item { break-inside: avoid; box-shadow: none !important; }
+      .print-header { display: block !important; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    }
+
+    .print-header { display: none; }
   </style>
 </head>
 <body>
   <div class="sheet">
-    <div class="topbar">
+    <div class="topbar no-print">
       <div class="nav-links">
         <span>LangGraph StateGraph</span>
         <span>HITL interrupt()</span>
@@ -458,7 +469,7 @@
       </div>
     </div>
 
-    <div class="hero">
+    <div class="hero no-print">
       <div class="eyebrow">Recruitment Market Intelligence</div>
       <h1>Market clarity, <span class="italic-mark">not guesswork.</span><br />Evidence-backed hiring briefs.</h1>
       <p class="hero-sub">
@@ -467,9 +478,9 @@
       </p>
     </div>
 
-    <div id="errorBanner" class="error-banner"></div>
+    <div id="errorBanner" class="error-banner no-print"></div>
 
-    <div class="card">
+    <div class="card no-print">
       <div class="section-eyebrow">Step 01 · Intake</div>
       <h2>Define the <span class="italic-mark">hiring request</span></h2>
       <div class="form-grid">
@@ -509,7 +520,7 @@
       </div>
     </div>
 
-    <div id="hitlCard" class="card hitl-card">
+    <div id="hitlCard" class="card hitl-card no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
         <div>
           <div class="section-eyebrow">Step 02 · Human-in-the-Loop</div>
@@ -526,13 +537,15 @@
     </div>
 
     <div id="resultsSection" class="hidden">
-      <div class="tabs">
+      <div id="printHeader" class="print-header"></div>
+      <div class="tabs no-print">
         <div class="tab-group">
           <button id="tabDash" class="tab-btn active" onclick="switchTab('dash')">Market Brief</button>
           <button id="tabMd" class="tab-btn" onclick="switchTab('md')">Markdown</button>
           <button id="tabJson" class="tab-btn" onclick="switchTab('json')">Validated JSON</button>
         </div>
         <div class="tab-group">
+          <button class="btn-secondary" onclick="exportPdf()">Export PDF</button>
           <button class="btn-secondary" onclick="downloadFile('market_brief.md', currentMd, 'text/markdown')">Download .md</button>
           <button class="btn-secondary" onclick="downloadFile('market_brief.json', currentJson, 'application/json')">Download .json</button>
         </div>
@@ -723,8 +736,16 @@
       return "badge-red";
     }
 
+    let currentBriefMeta = { role: "Market", location: "Brief" };
+
     function renderDashboard(data) {
       const brief = data.market_brief;
+      currentBriefMeta = { role: brief.role, location: brief.location };
+      document.getElementById("printHeader").innerHTML = `
+        <div class="section-eyebrow">Joveo · Talent Market Scout Brief</div>
+        <h2 style="margin:0 0 4px;">${escapeHtml(brief.role)} — ${escapeHtml(brief.location)}</h2>
+        <div style="font-size:12px; color:var(--muted);">${escapeHtml(brief.scope)}</div>
+      `;
       currentJson = data.json_report || JSON.stringify(brief, null, 2);
       currentMd = data.markdown_report || "";
       document.getElementById("mdPre").textContent = currentMd;
@@ -827,6 +848,15 @@
 
       document.getElementById("resultsSection").classList.remove("hidden");
       switchTab("dash");
+    }
+
+    function exportPdf() {
+      switchTab("dash");
+      const prevTitle = document.title;
+      const slug = `${currentBriefMeta.role}_${currentBriefMeta.location}`.replace(/[^a-zA-Z0-9]+/g, "_");
+      document.title = `Talent_Market_Brief_${slug}`;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 400);
     }
 
     function downloadFile(filename, content, mime) {
