@@ -1,6 +1,22 @@
+<div align="center">
+
 # Joveo Talent Market Scout Agent
 
-A human-in-the-loop (HITL) recruitment market intelligence agent built with **LangGraph**, **LangChain**, **Gemini (`langchain-google-genai`)**, and **Pydantic v2**.
+### Human-in-the-Loop AI Recruitment Market Intelligence & Decision-Support Agent
+
+Turns a hiring request into an evidence-backed talent market brief — live job demand, top hiring employers, canonicalized skill frequencies, compensation benchmarks, and honest data-quality caveats.
+
+[![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph%20%2B%20HITL-1C3C3C?logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
+[![LangChain](https://img.shields.io/badge/LangChain-Tool%20Calling-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![Gemini](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-4285F4?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Pydantic](https://img.shields.io/badge/Pydantic-v2%20Structured%20Output-E92063?logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
+[![Tests](https://img.shields.io/badge/Tests-34%20passing-2E8555?logo=pytest&logoColor=white)](#running-tests)
+[![License](https://img.shields.io/badge/license-view%20%26%20evaluate%20only-6c757d)](LICENSE)
+
+</div>
+
+---
 
 ## Business Context
 
@@ -161,3 +177,8 @@ See [docs/limitations.md](docs/limitations.md) and [docs/assessment_writeup.md](
 ## Production Readiness Roadmap
 
 Before production deployment, add a persistent database-backed checkpointer (`PostgresSaver`), activate regional/licensed job-board adapters (e.g., Adzuna), store secrets in a vault/secret manager, and enable distributed rate-limiting and observability.
+
+## License
+
+Copyright (c) 2026 Sanket Chaudhari — **All Rights Reserved (View & Evaluate Only)**.  
+Authorized strictly for technical assessment evaluation and portfolio review. Commercial use, production deployment, or redistribution without prior written permission is prohibited. See [LICENSE](LICENSE) for details.
